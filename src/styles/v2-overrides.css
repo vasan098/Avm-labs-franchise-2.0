@@ -1,0 +1,75 @@
+/* ==========================================================================
+   GCC Franchise Web 2.0 — flat banners, solid sliders, bolder spec labels.
+   Loaded last so it overrides the shared design layer.
+   ========================================================================== */
+
+/* 1. Banners: one solid navy, no lattice pattern, no glows */
+:root {
+  --ax-grad-hero: #2A2366;
+  --ax-lattice: none;
+}
+body { background: var(--ax-bg) !important; }
+
+.ax-hero::before,
+.ax-page-hero::before,
+.ax-bento-spotlight::before,
+.ax-register-aside::before,
+.ax-editorial-quote::before,
+.ax-cta-banner::before,
+.ax-footer::before,
+.hero::before,
+.hero::after,
+.hero--mcc::before,
+.hero--mcc::after {
+  display: none !important;
+  background: none !important;
+}
+.ax-spec-row--head .ax-spec-cell--v2 { background: #4338CA !important; }
+
+/* 2. Sliders: solid fill, solid track, solid thumb */
+.ax-calc__slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px !important;
+  border-radius: 999px;
+  outline: none;
+  accent-color: auto;
+  background: linear-gradient(to right,
+    #F5B027 0, #F5B027 var(--fill, 50%),
+    #3F3B5C var(--fill, 50%), #3F3B5C 100%);
+}
+.ax-calc__slider:focus,
+.ax-calc__slider:focus-visible { outline: none; }
+.ax-calc__slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #F5B027;
+  border: 3px solid #FFFFFF;
+  box-shadow: none;
+  cursor: pointer;
+}
+.ax-calc__slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #F5B027;
+  border: 3px solid #FFFFFF;
+  box-shadow: none;
+  cursor: pointer;
+}
+.ax-calc__slider::-moz-range-track { height: 8px; border-radius: 999px; background: #3F3B5C; }
+.ax-calc__slider::-moz-range-progress { height: 8px; border-radius: 999px; background: #F5B027; }
+.ax-calc__slider:focus-visible::-webkit-slider-thumb { border-color: #F8D98A; }
+
+/* 3. AVM 1.0 vs 2.0 — bolder "Dimension" labels */
+.ax-spec-cell--dim {
+  font-weight: 800 !important;
+  font-size: 13px !important;
+  color: #171242 !important;
+  letter-spacing: 0.05em !important;
+}
+.ax-spec-row--head .ax-spec-cell--dim { color: #FFFFFF !important; }
+.ax-spec-dot--v2 { background: #4338CA !important; color: #FFFFFF !important; }

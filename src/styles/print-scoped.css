@@ -1,0 +1,352 @@
+/* Scoped print-profile stylesheet so it never leaks into main SPA pages */
+.print-page-root {
+  --p-navy: #1A1638;
+  --p-navy-2: #4338CA;
+  --p-amber: #F5B027;
+  --p-ink: #1A1638;
+  --p-ink-soft: #3F3B5C;
+  --p-ink-faint: #6B6884;
+  --p-line: #DCDAE6;
+  --p-paper: #F7F7FA;
+  --p-profit: #059669;
+  --p-profit-bg: #F7F7FA;
+  --p-zebra: #FFFFFF;
+
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+  color: var(--p-ink);
+  background: var(--p-paper);
+  min-height: 100vh;
+  padding: 28px 16px 88px;
+}
+
+.print-page-root .sheet {
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto;
+  background: #FFFFFF;
+  padding: 0 44px 32px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px -24px rgba(26, 22, 56, 0.35);
+  overflow: hidden;
+}
+
+.print-page-root .sheet::before {
+  content: '';
+  display: block;
+  height: 5px;
+  margin: 0 -44px;
+  background: linear-gradient(90deg, var(--p-navy) 0%, var(--p-navy-2) 55%, var(--p-amber) 100%);
+}
+
+.print-page-root .letterhead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 26px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 2.5px solid var(--p-navy);
+}
+.print-page-root .letterhead__brand { display: flex; align-items: center; gap: 18px; }
+.print-page-root .letterhead__logo { height: 64px; max-width: 220px; width: auto; object-fit: contain; display: block; }
+.print-page-root .letterhead__logo-fallback {
+  width: 60px; height: 60px; border-radius: 50%; background: var(--p-navy); color: #FFFFFF;
+  display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; flex: none;
+  box-shadow: 0 0 0 3px var(--p-profit-bg);
+}
+.print-page-root .letterhead__name { margin: 0; font-size: 19px; font-weight: 700; color: var(--p-navy); letter-spacing: -0.01em; }
+.print-page-root .letterhead__tag { margin: 5px 0 0; font-size: 11px; color: var(--p-ink-faint); }
+.print-page-root .letterhead__tag-line { display: flex; align-items: center; gap: 5px; }
+.print-page-root .letterhead__tag-line + .letterhead__tag-line { margin-top: 3px; }
+.print-page-root .letterhead__doc { text-align: right; }
+.print-page-root .letterhead__title { margin: 0; font-size: 16px; font-weight: 700; color: var(--p-navy); }
+.print-page-root .letterhead__meta { margin: 5px 0 0; font-size: 11px; color: var(--p-ink-faint); }
+.print-page-root .letterhead__meta b { color: var(--p-ink-soft); font-weight: 600; }
+
+.print-page-root table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  border-bottom: 2px solid var(--p-navy);
+}
+.print-page-root colgroup .c-sr { width: 7%; }
+.print-page-root colgroup .c-name { width: 69%; }
+.print-page-root colgroup .c-price { width: 24%; }
+.print-page-root thead th {
+  text-align: left; font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+  color: #FFFFFF; background: var(--p-navy); padding: 10px 8px;
+}
+.print-page-root thead th:first-child { border-radius: 6px 0 0 0; }
+.print-page-root thead th:last-child { border-radius: 0 6px 0 0; }
+.print-page-root thead th.num { text-align: right; }
+.print-page-root tbody td { padding: 9px 8px; border-bottom: 1px solid var(--p-line); font-size: 12.5px; vertical-align: top; }
+.print-page-root tbody tr:nth-child(even) { background: var(--p-zebra); }
+.print-page-root tbody tr { break-inside: avoid; }
+.print-page-root .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.print-page-root tbody .num { font-weight: 600; color: var(--p-navy); }
+
+.print-page-root .total-card {
+  margin-top: 20px; padding: 14px 18px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--p-navy), var(--p-navy-2));
+  break-inside: avoid;
+}
+.print-page-root .total-card__line { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.print-page-root .total-card__line + .total-card__line { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.2); }
+.print-page-root .total-card__line span {
+  font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; color: rgba(255, 255, 255, 0.65);
+}
+.print-page-root .total-card__line b { font-size: 20px; font-weight: 700; color: #FFFFFF; font-variant-numeric: tabular-nums; }
+.print-page-root .total-card__line--highlight b { color: #F8D98A; font-size: 23px; }
+
+.print-page-root .fasting-note {
+  display: flex; align-items: center; gap: 10px; margin: 18px 0 0; padding: 10px 14px; border-radius: 8px;
+  background: #ECEBF2; border: 1px solid #F8D98A;
+}
+.print-page-root .fasting-note__icon {
+  flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--p-amber); color: #FFFFFF;
+  display: flex; align-items: center; justify-content: center; font-size: 13px;
+}
+.print-page-root .fasting-note__text { color: #9A6416; font-size: 12.5px; font-weight: 700; }
+
+.print-page-root .empty { text-align: center; padding: 60px 20px; color: var(--p-ink-soft); }
+.print-page-root .empty h2 { font-size: 17px; color: var(--p-navy); margin: 0 0 6px; }
+.print-page-root .empty p { font-size: 13px; margin: 0; }
+
+.print-page-root footer.foot {
+  margin-top: 22px;
+  padding: 14px 16px;
+  background: #FFFFFF !important;
+  color: var(--p-ink-soft) !important;
+  border: 1px solid var(--p-line);
+  border-radius: 10px;
+}
+.print-page-root footer.foot p {
+  margin: 0;
+  font-size: 11px;
+  color: var(--p-ink-soft) !important;
+  line-height: 1.55;
+}
+.print-page-root footer.foot p + p { margin-top: 6px; }
+.print-page-root footer.foot .foot__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #ECEBF2;
+  color: var(--p-navy-2);
+  font-size: 10px;
+  font-weight: 700;
+  margin-right: 5px;
+  vertical-align: -1px;
+}
+.print-page-root footer.foot .foot__brand { font-weight: 600; color: var(--p-navy) !important; }
+
+.print-page-root .toolbar {
+  position: sticky; bottom: 12px; left: 0; right: 0; max-width: 860px; margin: 18px auto 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: #FFFFFF; padding: 10px 14px; border-radius: 12px;
+  border: 1px solid var(--p-line);
+  box-shadow: 0 12px 32px -16px rgba(26, 22, 56, 0.35);
+}
+.print-page-root .toolbar__note { margin-right: auto; font-size: 13px; font-weight: 600; color: var(--p-ink-soft); }
+.print-page-root .toolbar__actions { display: flex; align-items: center; gap: 8px; }
+.print-page-root .toolbar button {
+  font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  padding: 9px 15px; border-radius: 8px; border: 1.5px solid var(--p-line); background: #FFFFFF; color: var(--p-ink-soft);
+  white-space: nowrap;
+}
+.print-page-root .toolbar button.primary { background: var(--p-navy); border-color: var(--p-navy); color: #FFFFFF; }
+
+.print-page-root .branding-overlay {
+  position: fixed; inset: 0; background: rgba(26, 22, 56, 0.45); backdrop-filter: blur(2px); z-index: 200;
+}
+.print-page-root .branding-modal {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: min(440px, 92vw); max-height: 88vh; overflow-y: auto;
+  background: #FFFFFF; border-radius: 12px; box-shadow: 0 30px 70px -20px rgba(26, 22, 56, 0.5);
+  z-index: 201; padding: 22px 24px;
+}
+.print-page-root .branding-modal__head h3 { margin: 0 0 4px; font-size: 17px; color: var(--p-navy); }
+.print-page-root .branding-modal__head p { margin: 0 0 18px; font-size: 12.5px; color: var(--p-ink-faint); line-height: 1.5; }
+.print-page-root .branding-field { display: block; margin-bottom: 14px; }
+.print-page-root .branding-field span { display: block; font-size: 11.5px; font-weight: 600; color: var(--p-ink-soft); margin-bottom: 5px; }
+.print-page-root .branding-field input[type='text'],
+.print-page-root .branding-field textarea {
+  width: 100%; font-family: inherit; font-size: 13.5px; color: var(--p-ink); padding: 9px 11px;
+  border: 1.5px solid var(--p-line); border-radius: 7px; resize: vertical;
+}
+.print-page-root .branding-logo-row { display: flex; align-items: center; gap: 12px; }
+.print-page-root .branding-logo-preview {
+  width: 56px; height: 56px; border-radius: 10px; border: 1.5px dashed var(--p-line); flex: none;
+  background-size: cover; background-position: center; background-repeat: no-repeat;
+  display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--p-ink-faint); text-align: center;
+}
+.print-page-root .branding-logo-clear {
+  display: block; margin-top: 6px; background: none; border: none; padding: 0;
+  font-size: 11.5px; color: var(--p-ink-faint); text-decoration: underline; cursor: pointer;
+}
+.print-page-root .branding-modal__actions { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; gap: 10px; flex-wrap: wrap; }
+.print-page-root .branding-modal__actions-right { display: flex; gap: 8px; }
+.print-page-root .branding-btn-text { background: none; border: none; padding: 0; font-size: 12.5px; color: var(--p-ink-faint); text-decoration: underline; cursor: pointer; }
+.print-page-root .branding-modal__actions button:not(.branding-btn-text) {
+  font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  padding: 9px 16px; border-radius: 8px; border: 1.5px solid var(--p-line); background: #FFFFFF; color: var(--p-ink-soft);
+}
+.print-page-root .branding-modal__actions button.primary { background: var(--p-navy); border-color: var(--p-navy); color: #FFFFFF; }
+
+@media (max-width: 640px) {
+  .print-page-root {
+    padding: 14px 10px 24px;
+  }
+
+  .print-page-root .sheet {
+    padding: 0 16px 22px;
+    border-radius: 12px;
+  }
+
+  .print-page-root .sheet::before {
+    margin: 0 -16px;
+  }
+
+  .print-page-root .letterhead {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding-top: 18px;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+  }
+
+  .print-page-root .letterhead__brand {
+    gap: 12px;
+  }
+
+  .print-page-root .letterhead__logo {
+    height: 44px;
+    max-width: 136px;
+  }
+
+  .print-page-root .letterhead__logo-fallback {
+    width: 44px;
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .print-page-root .letterhead__name {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  .print-page-root .letterhead__tag {
+    font-size: 11px;
+    margin-top: 3px;
+  }
+
+  .print-page-root .letterhead__doc {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    text-align: left;
+    padding-top: 10px;
+    border-top: 1px dashed var(--p-line);
+  }
+
+  .print-page-root .letterhead__title {
+    font-size: 14px;
+  }
+
+  .print-page-root .letterhead__meta {
+    margin-top: 0;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .print-page-root colgroup .c-sr { width: 10%; }
+  .print-page-root colgroup .c-name { width: 56%; }
+  .print-page-root colgroup .c-price { width: 34%; }
+
+  .print-page-root thead th {
+    font-size: 9px;
+    letter-spacing: 0.04em;
+    padding: 9px 7px;
+  }
+
+  .print-page-root tbody td {
+    padding: 9px 7px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .print-page-root .total-card {
+    margin-top: 16px;
+    padding: 13px 15px;
+  }
+
+  .print-page-root .total-card__line b {
+    font-size: 18px;
+  }
+
+  .print-page-root .total-card__line--highlight b {
+    font-size: 20px;
+  }
+
+  .print-page-root footer.foot {
+    margin-top: 16px;
+    padding: 12px 13px;
+  }
+
+  .print-page-root .toolbar {
+    position: sticky;
+    bottom: 8px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px;
+    margin-top: 14px;
+  }
+
+  .print-page-root .toolbar__note {
+    margin-right: 0;
+    text-align: center;
+    font-size: 12px;
+  }
+
+  .print-page-root .toolbar__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .print-page-root .toolbar button {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .print-page-root .toolbar button.primary {
+    grid-column: 1 / -1;
+    padding: 11px 14px;
+  }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  .print-page-root { background: #FFFFFF; padding: 0; }
+  .print-page-root .sheet { box-shadow: none; border-radius: 0; padding: 0; max-width: none; }
+  .print-page-root .sheet::before { margin: 0; }
+  .print-page-root footer.foot {
+    background: transparent !important;
+    border: 0;
+    border-top: 1px solid var(--p-line);
+    border-radius: 0;
+    padding: 12px 0 0;
+  }
+  .print-page-root .no-print { display: none !important; }
+  .print-page-root thead { display: table-header-group; }
+  .print-page-root tr { break-inside: avoid; }
+}
